@@ -45,6 +45,21 @@ python3 poller.py
 Check the log output and `state/processed_tickets.json` to confirm it picked
 up a test ticket and replied correctly before relying on it for real customers.
 
+## Dashboard (web UI)
+
+A small Flask API (`api.py`) and a Vite + React dashboard (`ui/`) show replies sent,
+run history and the reply template, with a "Run now" button.
+
+```bash
+# terminal 1 - API on :8000 (DEMO_MODE=1 uses sample tickets, no Zimyo access needed)
+DEMO_MODE=1 python3 api.py
+
+# terminal 2 - UI on :5173
+cd ui && npm install && npm run dev
+```
+
+Open http://localhost:5173/. Drop `DEMO_MODE=1` once `.env` has real Zimyo details.
+
 ## Going live
 
 Once a manual run behaves correctly, this can be scheduled to run every hour

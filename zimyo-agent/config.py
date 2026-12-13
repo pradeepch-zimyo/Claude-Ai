@@ -4,9 +4,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+DEMO_MODE = os.environ.get("DEMO_MODE") == "1"
+
 
 def _required(name):
     value = os.environ.get(name)
+    if DEMO_MODE and (not value or value.startswith("REPLACE_WITH")):
+        return "demo"
     if not value or value.startswith("REPLACE_WITH"):
         raise RuntimeError(
             f"Missing or placeholder value for required env var '{name}'. "
@@ -16,6 +20,7 @@ def _required(name):
 
 
 class Config:
+    demo_mode = DEMO_MODE
     api_base_url = _required("ZIMYO_API_BASE_URL")
     api_key = _required("ZIMYO_API_KEY")
 
